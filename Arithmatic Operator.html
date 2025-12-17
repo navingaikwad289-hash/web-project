@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple Calculator — Desktop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" role="application">
+    <aside class="sidebar" aria-label="Calculator sections">
+      <div class="brand">
+        <div class="logo">SC</div>
+        <div>
+          <h1>Simple Calculator</h1>
+          <p class="lead">Desktop-friendly calculator with nice UI, loader & highlighted output.</p>
+        </div>
+      </div>
+
+      <nav class="menu" role="tablist" aria-orientation="vertical">
+        <button class="tab active" data-section="arithmetic" role="tab" aria-selected="true">Arithmetic</button>
+        <button class="tab" data-section="comparison" role="tab">Comparison</button>
+        <button class="tab" data-section="logical" role="tab">Logical (Gov Exam)</button>
+        <button class="tab" data-section="area" role="tab">Area</button>
+      </nav>
+
+      <div class="about">
+        <div class="desktop-hint">Designed for desktop — resize the window to see responsive behavior.</div>
+        <div class="note">Tip: Press Enter in inputs to calculate quickly.</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- Arithmetic -->
+      <section id="arithmetic" class="section" role="tabpanel">
+        <div class="section-header">
+          <div>
+            <h2>Arithmetic Operators</h2>
+            <div class="subtitle">Addition, Subtraction, Multiplication, Division</div>
+          </div>
+          <div class="desktop-hint">Numbers accept decimals. Division-by-zero handled.</div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-col">
+            <label for="a-num1">First number</label>
+            <input id="a-num1" type="number" step="any" inputmode="decimal" placeholder="e.g. 12.5" />
+          </div>
+          <div class="form-col">
+            <label for="a-num2">Second number</label>
+            <input id="a-num2" type="number" step="any" inputmode="decimal" placeholder="e.g. 3" />
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="btn primary" data-op="add">Add</button>
+          <button class="btn primary" data-op="sub">Subtract</button>
+          <button class="btn primary" data-op="mul">Multiply</button>
+          <button class="btn primary" data-op="div">Divide</button>
+          <button class="btn ghost" id="a-clear">Clear</button>
+        </div>
+
+        <div id="a-result" class="result-card" hidden>
+          <div class="result-label">Result</div>
+          <div id="a-value" class="result-value" aria-live="polite"></div>
+        </div>
+
+      </section>
+
+      <!-- Comparison -->
+      <section id="comparison" class="section" role="tabpanel" hidden>
+        <div class="section-header">
+          <div>
+            <h2>Comparison Operators</h2>
+            <div class="subtitle">Equal, Not equal, Greater, Less</div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-col">
+            <label for="c-num1">First number</label>
+            <input id="c-num1" type="number" step="any" placeholder="e.g. 5" />
+          </div>
+          <div class="form-col">
+            <label for="c-num2">Second number</label>
+            <input id="c-num2" type="number" step="any" placeholder="e.g. 7" />
+          </div>
+        </div>
+
+        <div class="controls">
+          <select id="c-op">
+            <option value="eq">Equal (==)</option>
+            <option value="neq">Not equal (!=)</option>
+            <option value="gt">Greater Than (>)</option>
+            <option value="lt">Less Than (<)</option>
+          </select>
+          <button class="btn primary" id="c-check">Check</button>
+          <button class="btn ghost" id="c-clear">Clear</button>
+        </div>
+
+        <div id="c-result" class="result-card" hidden>
+          <div class="result-label">Comparison Result</div>
+          <div id="c-value" class="result-value" aria-live="polite"></div>
+        </div>
+
+      </section>
+
+      <!-- Logical -->
+      <section id="logical" class="section" role="tabpanel" hidden>
+        <div class="section-header">
+          <div>
+            <h2>Logical Operators — Government Exam Eligibility</h2>
+            <div class="subtitle">Checks age and qualification rules</div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-col">
+            <label for="l-age">Age</label>
+            <input id="l-age" type="number" step="1" min="0" placeholder="e.g. 22" />
+          </div>
+          <div class="form-col">
+            <label for="l-quali">Qualification</label>
+            <select id="l-quali">
+              <option value="none">None</option>
+              <option value="ssc">SSC</option>
+              <option value="hsc">HSC</option>
+              <option value="diploma">Diploma</option>
+              <option value="graduated">Graduated</option>
+              <option value="final">Final Year of Graduation</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="btn primary" id="l-check">Check Eligibility</button>
+          <button class="btn ghost" id="l-clear">Clear</button>
+        </div>
+
+        <div id="l-result" class="result-card" hidden>
+          <div class="result-label">Eligibility</div>
+          <div id="l-value" class="result-value" aria-live="polite"></div>
+        </div>
+
+      </section>
+
+      <!-- Area -->
+      <section id="area" class="section" role="tabpanel" hidden>
+        <div class="section-header">
+          <div>
+            <h2>Area Operators</h2>
+            <div class="subtitle">Square, Triangle, Circle, Rectangle</div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:12px; align-items:flex-end; margin-top:12px;">
+          <div style="flex:0 0 260px;">
+            <label for="area-type">Select shape</label>
+            <select id="area-type">
+              <option value="square">Square</option>
+              <option value="triangle">Triangle</option>
+              <option value="circle">Circle</option>
+              <option value="rectangle">Rectangle</option>
+            </select>
+          </div>
+
+          <div id="area-inputs" style="flex:1; display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <!-- dynamic inputs appear here -->
+            <div>
+              <label for="area-a">Value A</label>
+              <input id="area-a" type="number" step="any" placeholder="e.g. side / base / radius / length" />
+            </div>
+            <div>
+              <label for="area-b">Value B</label>
+              <input id="area-b" type="number" step="any" placeholder="e.g. height / width (if needed)" />
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="btn primary" id="area-calc">Calculate Area</button>
+          <button class="btn ghost" id="area-clear">Clear</button>
+        </div>
+
+        <div id="area-result" class="result-card" hidden>
+          <div class="result-label">Area</div>
+          <div id="area-value" class="result-value" aria-live="polite"></div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
